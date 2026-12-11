@@ -1,0 +1,21 @@
+from nicegui import ui
+
+
+@ui.page('/')
+def index() -> None:
+    with ui.column().classes('w-full items-center p-8'):
+        with ui.card().classes('w-full max-w-lg p-8'):
+            ui.label('Hello, NiceGUI!').classes('text-3xl font-bold')
+            ui.label('A simple website built entirely with Python.').classes(
+                'text-gray-600'
+            )
+            name = ui.input('Your name', placeholder='Enter your name').classes('w-full')
+
+            def greet() -> None:
+                ui.notify(f'Hello, {name.value.strip() or "there"}!')
+
+            ui.button('Say hello', on_click=greet)
+
+
+if __name__ in {'__main__', '__mp_main__'}:
+    ui.run(title='NiceGUI Sample', host='127.0.0.1', reload=False, show=False)
