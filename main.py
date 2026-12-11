@@ -10,13 +10,15 @@ def index() -> None:
                 'text-gray-600'
             )
             name = ui.input('Your name', placeholder='Enter your name').classes('w-full')
+            last_name = ui.input('Your last name', placeholder='Enter your last name').classes('w-full')
 
             with ui.dialog() as dialog, ui.card():
                 message = ui.label()
                 ui.button('Close', on_click=dialog.close)
 
             def show_message(greeting: str) -> None:
-                message.set_text(f'{greeting}, {name.value.strip() or "there"}!')
+                full_name = ' '.join(part for part in (name.value.strip(), last_name.value.strip()) if part)
+                message.set_text(f'{greeting}, {full_name or "there"}!')
                 dialog.open()
 
             def greet() -> None:
