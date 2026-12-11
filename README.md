@@ -13,6 +13,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Open <http://127.0.0.1:8080> and enter your name. Stop the server with
+Open <http://127.0.0.1:8080>, enter your name, and choose a greeting to
+show it in a pop-up. Use Close to dismiss it. Stop the server with
 Ctrl+C. On macOS or Linux, activate the environment with
 `source .venv/bin/activate` instead.

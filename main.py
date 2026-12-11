@@ -11,13 +11,21 @@ def index() -> None:
             )
             name = ui.input('Your name', placeholder='Enter your name').classes('w-full')
 
+            with ui.dialog() as dialog, ui.card():
+                message = ui.label()
+                ui.button('Close', on_click=dialog.close)
+
+            def show_message(greeting: str) -> None:
+                message.set_text(f'{greeting}, {name.value.strip() or "there"}!')
+                dialog.open()
+
             def greet() -> None:
-                ui.notify(f'Hello, {name.value.strip() or "there"}!')
+                show_message('Hello')
 
             ui.button('Say hello', on_click=greet)
 
             def say_goodbye() -> None:
-                ui.notify(f'Goodbye, {name.value.strip() or "there"}!')
+                show_message('Goodbye')
 
             ui.button('Say goodbye', on_click=say_goodbye)
 
