@@ -16,6 +16,11 @@ def index() -> None:
 
             ui.button('Say hello', on_click=greet)
 
+            def say_goodbye() -> None:
+                ui.notify(f'Goodbye, {name.value.strip() or "there"}!')
+
+            ui.button('Say goodbye', on_click=say_goodbye)
+
 
 if __name__ in {'__main__', '__mp_main__'}:
     ui.run(title='NiceGUI Sample', host='127.0.0.1', reload=False, show=False)
